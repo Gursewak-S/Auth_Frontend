@@ -35,7 +35,7 @@ const GoogleCallback: React.FC = () => {
           // Success - redirect to dashboard
           navigate("/dashboard");
         })
-        .catch((error: any) => {
+        .catch((error: unknown) => {
           // Error - redirect to login
           console.error("Google login failed:", error);
           navigate("/login?error=google_auth_failed");

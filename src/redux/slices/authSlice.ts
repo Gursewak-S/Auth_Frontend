@@ -30,8 +30,9 @@ export const loginUser = createAsyncThunk<
       // Store token in local storage
       localStorage.setItem("token", response.token);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to login");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to login";
+      return rejectWithValue(errorMessage);
     }
   }
 );
@@ -50,8 +51,9 @@ export const googleLogin = createAsyncThunk<
       // Fetch user data using the token
       const userData = await authAPI.getUser();
       return { token, user: userData };
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to complete Google login");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to complete Google login";
+      return rejectWithValue(errorMessage);
     }
   }
 );
@@ -68,8 +70,9 @@ export const registerUser = createAsyncThunk<
       // Store token in local storage
       localStorage.setItem("token", response.token);
       return { ...response, userData };
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to register");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to register";
+      return rejectWithValue(errorMessage);
     }
   }
 );
@@ -94,8 +97,9 @@ export const getCurrentUser = createAsyncThunk<
       
       const userData = await authAPI.getUser();
       return userData;
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to get user");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to get user";
+      return rejectWithValue(errorMessage);
     }
   },
   {
@@ -119,8 +123,9 @@ export const updateUserProfile = createAsyncThunk<
       // Call the new API endpoint we created for updating user profile
       const response = await authAPI.updateProfile(userData);
       return response;
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to update profile");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to update profile";
+      return rejectWithValue(errorMessage);
     }
   }
 );
@@ -144,8 +149,9 @@ export const deleteAccount = createAsyncThunk<
       await authAPI.deleteAccount();
       localStorage.removeItem("token");
       return null;
-    } catch (error: any) {
-      return rejectWithValue(error?.message || "Failed to delete account");
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to delete account";
+      return rejectWithValue(errorMessage);
     }
   }
 );

@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosResponse } from "axios";
+import axios, { AxiosInstance, AxiosResponse, AxiosError } from "axios";
 import { User, UserLogin, UserRegistration, UserProfile, ApiResponse, AuthResponse } from "../types";
 
 /**
@@ -40,9 +40,10 @@ export const authAPI = {
       // Send POST request to /api/auth/register with user data
       const response: AxiosResponse<ApiResponse<AuthResponse>> = await api.post("/auth/register", userData);
       return response.data.data!;  // Return just the data part of the response
-    } catch (error: any) {
+    } catch (error: unknown) {
       // If there's an error, throw the error message
-      throw error.response?.data || { message: "Network error" };
+      const axiosError = error as AxiosError<ApiResponse>;
+      throw axiosError.response?.data || { message: "Network error" };
     }
   },
   
@@ -52,9 +53,10 @@ export const authAPI = {
       // Send POST request to /api/auth/login with user credentials
       const response: AxiosResponse<ApiResponse<AuthResponse>> = await api.post("/auth/login", userData);
       return response.data.data!;  // Return just the data part of the response
-    } catch (error: any) {
+    } catch (error: unknown) {
       // If there's an error, throw the error message
-      throw error.response?.data || { message: "Network error" };
+      const axiosError = error as AxiosError<ApiResponse>;
+      throw axiosError.response?.data || { message: "Network error" };
     }
   },
   
@@ -65,9 +67,10 @@ export const authAPI = {
       // The token will be added automatically by the interceptor
       const response: AxiosResponse<ApiResponse<User>> = await api.get("/auth/user");
       return response.data.data!;  // Return just the data part of the response
-    } catch (error: any) {
+    } catch (error: unknown) {
       // If there's an error, throw the error message
-      throw error.response?.data || { message: "Network error" };
+      const axiosError = error as AxiosError<ApiResponse>;
+      throw axiosError.response?.data || { message: "Network error" };
     }
   },
 
@@ -77,9 +80,10 @@ export const authAPI = {
       // Send PUT request to /api/auth/profile with updated user data
       const response: AxiosResponse<ApiResponse<User>> = await api.put("/auth/profile", userData);
       return response.data.data!;  // Return just the data part of the response
-    } catch (error: any) {
+    } catch (error: unknown) {
       // If there's an error, throw the error message
-      throw error.response?.data || { message: "Network error" };
+      const axiosError = error as AxiosError<ApiResponse>;
+      throw axiosError.response?.data || { message: "Network error" };
     }
   },
 
@@ -88,9 +92,10 @@ export const authAPI = {
     try {
       // Send DELETE request to /api/auth/account
       await api.delete("/auth/account");
-    } catch (error: any) {
+    } catch (error: unknown) {
       // If there's an error, throw the error message
-      throw error.response?.data || { message: "Network error" };
+      const axiosError = error as AxiosError<ApiResponse>;
+      throw axiosError.response?.data || { message: "Network error" };
     }
   }
 };
